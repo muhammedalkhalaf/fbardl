@@ -27,7 +27,9 @@ fbardl(
 \item{formula}{A formula of the form \code{y ~ x1 + x2 + ...} specifying the
 dependent and independent variables.}
 
-\item{data}{A data frame containing the time series variables.}
+\item{data}{A data frame containing the time series variables, one row per
+period in time order. Missing and infinite values in the variables of
+the model stop with an error for every \code{type}.}
 
 \item{type}{Character string specifying the test type:
 \itemize{

@@ -234,6 +234,9 @@
         best_kstar <- kv[i]
       }
     }
+    if (setup$fourier && !is.finite(best_ssr_k))
+      stop("no Fourier frequency can be selected: the model with every lag at 'maxlag' ",
+           "cannot be estimated on this sample; reduce 'maxlag'", call. = FALSE)
     if (!setup$fourier) best_kstar <- 0
     ssr_by_k <- data.frame(k = kv, ssr = ssr)
   }

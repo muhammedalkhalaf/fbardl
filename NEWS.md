@@ -1,3 +1,9 @@
+# fbardl 1.2.1
+
+* `type = "fardl"` with a missing value in the data selected no Fourier frequency (minimum SSR `Inf`, k* = 0) and reported the estimates, and with them a bounds decision, of a model without Fourier terms. Missing and infinite values now stop with an error that names the rows, for every `type`. The bootstrap types already stopped, with a less specific message.
+* When no candidate frequency can be estimated because the sample is too short for `maxlag`, the function stops instead of continuing with k* = 0.
+* Results on complete data are identical to version 1.2.0.
+
 # fbardl 1.2.0
 
 ## Breaking changes

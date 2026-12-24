@@ -1,8 +1,8 @@
 Package: fbardl
 Type: Package
 Title: Fourier Bootstrap ARDL Cointegration Test
-Version: 1.2.0
-Date: 2026-10-03
+Version: 1.2.1
+Date: 2026-12-24
 Authors@R: c(
     person("Muhammad", "Alkhalaf", 
            email = "muhammedalkhalaf@gmail.com",
@@ -26,7 +26,8 @@ License: GPL-3
 Encoding: UTF-8
 Depends: R (>= 3.5.0)
 Imports:
-    stats
+    stats,
+    utils
 Suggests:
     testthat (>= 3.0.0),
     knitr,

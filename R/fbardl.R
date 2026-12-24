@@ -7,7 +7,9 @@
 #'
 #' @param formula A formula of the form \code{y ~ x1 + x2 + ...} specifying the
 #'   dependent and independent variables.
-#' @param data A data frame containing the time series variables.
+#' @param data A data frame containing the time series variables, one row per
+#'   period in time order. Missing and infinite values in the variables of
+#'   the model stop with an error for every \code{type}.
 #' @param type Character string specifying the test type:
 #'   \itemize{
 #'     \item \code{"fbardl_bvz"} (default): bootstrap with separate nulls
@@ -263,6 +265,14 @@ fbardl <- function(formula, data, type = c("fbardl_bvz", "fbardl_mcnown", "fardl
   y <- as.numeric(y)
   X <- as.matrix(X)
   n_original <- length(y)
+
+  bad <- which(!is.finite(y) | !apply(is.finite(X), 1L, all))
+  if (length(bad)) {
+    stop(sprintf(paste0("%d row(s) have missing or infinite values in the variables of the model ",
+                        "(row(s) %s). The lags need consecutive periods; remove such rows only ",
+                        "at the start or end of the sample."),
+                 length(bad), paste(utils::head(bad, 10L), collapse = ", ")))
+  }
 
   if (n_original < 20) {
     stop("Sample size too small: need at least 20 observations")
